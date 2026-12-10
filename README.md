@@ -13,9 +13,9 @@ role:      AI / Machine Learning & Backend Engineer
 focus:
   - Applied Machine Learning & Deep Learning (Python, TensorFlow, Pandas)
   - Backend Systems & APIs (ASP.NET / .NET, C#, SQL)
-  - Full-Stack Web Integrations (Angular, TypeScript)
 education:
-  - Computer Science — Benha Faculty of Computers & Artificial Intelligence (BFCAI)
+  - Computer Science Master's Degree — Universiti Putra Malaysia (UPM)
+  - Computer Science Bachelor's Degree — Benha Faculty of Computers & Artificial Intelligence (BFCAI)
   - Machine Learning & Deep Learning — Samsung Innovation Campus
 contact:   hozifa512@gmail.com
 ```

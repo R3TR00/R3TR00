@@ -1,0 +1,170 @@
+{
+  "username": "R3TR00",
+  "fullName": "Huzayfah Nasef",
+  "headerName": "R3TR00",
+  "role": "AI / Machine Learning & Backend Engineer",
+  "location": "Cyberjaya, Malaysia",
+  "avatar": {
+    "file": "profile/avatar.jpg",
+    "crop": {
+      "left": 0.294,
+      "top": 0.196,
+      "width": 0.38,
+      "height": 0.254
+    },
+    "backgroundMaxChroma": 36,
+    "backgroundMinLum": 155
+  },
+  "palette": {
+    "light": {
+      "card": "#EEF6FB",
+      "border": "#C9E0EE",
+      "tileBg": "#E4F0F7",
+      "tileBorder": "#C5DDEA",
+      "text": "#091926",
+      "secondary": "#4F6D82",
+      "accent": "#0284C7",
+      "squares": [
+        "#DCECF5",
+        "#9AD8F5",
+        "#38BDF8",
+        "#0284C7",
+        "#035388"
+      ],
+      "portrait": [
+        "#DCECF5",
+        "#B6E3F8",
+        "#7DD3FC",
+        "#38BDF8",
+        "#0EA5E9",
+        "#0284C7",
+        "#05446B"
+      ]
+    },
+    "dark": {
+      "card": "#08111A",
+      "border": "#183044",
+      "tileBg": "#0D1B29",
+      "tileBorder": "#1A334A",
+      "text": "#EEF6FB",
+      "secondary": "#7FA3BC",
+      "accent": "#38BDF8",
+      "squares": [
+        "#102030",
+        "#0D3B59",
+        "#026AA7",
+        "#0EA5E9",
+        "#38E8FF"
+      ],
+      "portrait": [
+        "#102030",
+        "#0D2E45",
+        "#0A456A",
+        "#026AA7",
+        "#0EA5E9",
+        "#38BDF8",
+        "#7CEEFF"
+      ]
+    }
+  },
+  "about": [
+    {
+      "message": "M.Sc. Computer Science @ UPM — building applied AI & ML systems",
+      "date": "today"
+    },
+    {
+      "message": "turning deep learning models into production Python pipelines",
+      "date": "this week"
+    },
+    {
+      "message": "engineering backend APIs & data platforms with .NET, C# and SQL",
+      "date": "2025"
+    },
+    {
+      "message": "completed Machine Learning & Deep Learning @ Samsung Innovation Campus",
+      "date": "2024"
+    },
+    {
+      "message": "init: B.Sc. Computer Science @ BFCAI — AI & backend foundations",
+      "date": "2023"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "siPython" },
+    { "name": "TensorFlow", "icon": "siTensorflow" },
+    { "name": "Pandas", "icon": "siPandas" },
+    { "name": "Jupyter", "icon": "siJupyter" },
+    { "name": "C#", "icon": "custom:csharp" },
+    { "name": "ASP.NET", "icon": "siDotnet" },
+    { "name": "Java", "icon": "siOpenjdk" },
+    { "name": "C++", "icon": "siCplusplus" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "Angular", "icon": "siAngular" },
+    { "name": "HTML5", "icon": "siHtml5" },
+    { "name": "CSS3", "icon": "siCss" },
+    { "name": "SQL Server", "icon": "custom:sql" },
+    { "name": "Oracle", "icon": "custom:oracle" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "Postman", "icon": "siPostman" }
+  ],
+  "projects": [
+    {
+      "name": "Diabetic-Retinopathy-Detection",
+      "url": "https://github.com/R3TR00/Diabetic-Retinopathy-Detection-Using-EfficientnetB1",
+      "description": "Deep learning medical imaging classifier detecting diabetic retinopathy stages with EfficientNetB1.",
+      "language": "Jupyter Notebook",
+      "languageColor": "#DA5B0B",
+      "tags": ["Deep Learning", "EfficientNet", "CV"]
+    },
+    {
+      "name": "Media-Campaign-ML-Prediction",
+      "url": "https://github.com/R3TR00/Cost-to-run-a-media-campaign-ML-prediction",
+      "description": "Machine learning model forecasting food-mart media campaign costs from store and income features.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["ML", "Regression", "Pandas"]
+    },
+    {
+      "name": "JARVIS-AI-assistant",
+      "url": "https://github.com/R3TR00/JARVIS-AI-assistant",
+      "description": "Voice-driven AI desktop assistant designed for automated everyday workflows and quick commands.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["AI", "Voice", "Automation"]
+    },
+    {
+      "name": "Java-EStore",
+      "url": "https://github.com/R3TR00/Java-EStore",
+      "description": "Object-oriented e-commerce storefront backend with catalog management, cart, and order flow.",
+      "language": "Java",
+      "languageColor": "#B07219",
+      "tags": ["Java", "Backend", "OOP"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@R3TR00",
+      "url": "https://github.com/R3TR00",
+      "icon": "siGithub"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "hozifa-nasef",
+      "url": "https://linkedin.com/in/hozifa-nasef",
+      "icon": "custom:linkedin"
+    },
+    {
+      "label": "X",
+      "handle": "@hozifanasef",
+      "url": "https://x.com/hozifanasef",
+      "icon": "siX"
+    },
+    {
+      "label": "Email",
+      "handle": "hozifa512@gmail.com",
+      "url": "mailto:hozifa512@gmail.com",
+      "icon": "siGmail"
+    }
+  ]
+}

@@ -1,61 +1,125 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Huzayfah Nasef (R3TR00) — AI / Machine Learning & Backend Engineer" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg" />
+    <img src="./profile/cards/header-dark.svg" alt="Huzayfah Nasef (R3TR00) — AI / Machine Learning &amp; Backend Engineer" width="100%" />
+  </picture>
 </p>
-
-## `$ cat about.yml`
-
-Software engineer focused on **AI / Machine Learning** and **Python**, paired with a strong foundation in **backend engineering (.NET / C# & SQL)**. I enjoy turning data and deep learning models into practical, production-ready systems.
-
-```yaml
-handle:    R3TR00
-name:      Huzayfah Nasef
-role:      AI / Machine Learning & Backend Engineer
-focus:
-  - Applied Machine Learning & Deep Learning (Python, TensorFlow, Pandas)
-  - Backend Systems & APIs (ASP.NET / .NET, C#, SQL)
-education:
-  - Computer Science Master's Degree — Universiti Putra Malaysia (UPM)
-  - Computer Science Bachelor's Degree — Benha Faculty of Computers & Artificial Intelligence (BFCAI)
-  - Machine Learning & Deep Learning — Samsung Innovation Campus
-contact:   hozifa512@gmail.com
-```
-
----
-
-## `$ ls -la ./stack/`
-
-| Directory | Stack |
-| :--- | :--- |
-| **`ai-ml/`** | ![Python](https://img.shields.io/badge/Python-1b2638?style=flat-square&logo=python&logoColor=4B8BBE) ![TensorFlow](https://img.shields.io/badge/TensorFlow-1b2638?style=flat-square&logo=tensorflow&logoColor=FF6F00) ![Pandas](https://img.shields.io/badge/Pandas-1b2638?style=flat-square&logo=pandas&logoColor=A5B4FC) ![Jupyter](https://img.shields.io/badge/Jupyter-1b2638?style=flat-square&logo=jupyter&logoColor=F37626) |
-| **`backend/`** | ![C#](https://custom-icon-badges.demolab.com/badge/C%23-1b2638?style=flat-square&logo=code&logoColor=C084FC) ![ASP.NET](https://img.shields.io/badge/ASP.NET-1b2638?style=flat-square&logo=dotnet&logoColor=A78BFA) ![Java](https://img.shields.io/badge/Java-1b2638?style=flat-square&logo=openjdk&logoColor=F59E0B) ![C++](https://img.shields.io/badge/C%2B%2B-1b2638?style=flat-square&logo=cplusplus&logoColor=38BDF8) |
-| **`frontend/`** | ![TypeScript](https://img.shields.io/badge/TypeScript-1b2638?style=flat-square&logo=typescript&logoColor=60A5FA) ![Angular](https://img.shields.io/badge/Angular-1b2638?style=flat-square&logo=angular&logoColor=F43F5E) ![HTML5](https://img.shields.io/badge/HTML5-1b2638?style=flat-square&logo=html5&logoColor=FB923C) ![CSS3](https://img.shields.io/badge/CSS3-1b2638?style=flat-square&logo=css&logoColor=38BDF8) |
-| **`databases/`** | ![Microsoft SQL Server](https://custom-icon-badges.demolab.com/badge/SQL_Server-1b2638?style=flat-square&logo=database&logoColor=F87171) ![Oracle](https://custom-icon-badges.demolab.com/badge/Oracle-1b2638?style=flat-square&logo=oracle&logoColor=FB7185) |
-| **`tools/`** | ![Git](https://img.shields.io/badge/Git-1b2638?style=flat-square&logo=git&logoColor=F05032) ![Postman](https://img.shields.io/badge/Postman-1b2638?style=flat-square&logo=postman&logoColor=FF6C37) ![Unreal Engine](https://img.shields.io/badge/Unreal_Engine-1b2638?style=flat-square&logo=unrealengine&logoColor=E2E8F0) ![Photoshop](https://custom-icon-badges.demolab.com/badge/Photoshop-1b2638?style=flat-square&logo=photoshop&logoColor=38BDF8) |
-
----
-
-## `$ ./connect.sh`
-
-<p align="left">
-  <a href="mailto:hozifa512@gmail.com">
-    <img src="https://img.shields.io/badge/Email-hozifa512%40gmail.com-1e2d3d?style=flat-square&logo=gmail&logoColor=EA4335&labelColor=131c2b" alt="Email" />
-  </a>
-  <a href="https://linkedin.com/in/hozifa-nasef" target="_blank" rel="noreferrer">
-    <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-hozifa--nasef-1e2d3d?style=flat-square&logo=linkedin-in&logoColor=38BDF8&labelColor=131c2b" alt="LinkedIn" />
-  </a>
-  <a href="https://x.com/hozifanasef" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/X-@hozifanasef-1e2d3d?style=flat-square&logo=x&logoColor=E2E8F0&labelColor=131c2b" alt="X" />
-  </a>
-  <a href="https://kaggle.com/hozifanasef" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Kaggle-hozifanasef-1e2d3d?style=flat-square&logo=kaggle&logoColor=20BEFF&labelColor=131c2b" alt="Kaggle" />
-  </a>
-  <a href="https://stackoverflow.com/users/16672185" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Stack_Overflow-16672185-1e2d3d?style=flat-square&logo=stackoverflow&logoColor=F58025&labelColor=131c2b" alt="Stack Overflow" />
-  </a>
-</p>
-
-<br />
 
 <p align="center">
-  <img src="./assets/footer.svg" alt="r3tr00@github:~$ exit 0" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg" />
+    <img src="./profile/cards/about-dark.svg" alt="About Huzayfah Nasef as a git log" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg" />
+    <img src="./profile/cards/stack-dark.svg" alt="Tech stack: Python, TensorFlow, Pandas, Jupyter, C#, ASP.NET, Java, C++, TypeScript, Angular, HTML5, CSS3, SQL Server, Oracle, Git, Postman" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg" />
+    <img src="./profile/cards/stats-dark.svg" alt="R3TR00 GitHub statistics" width="49%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg" />
+    <img src="./profile/cards/languages-dark.svg" alt="R3TR00 top programming languages" width="49%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg" />
+    <img src="./profile/cards/streak-dark.svg" alt="R3TR00 GitHub contribution graph and streak" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-heading-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-heading-light.svg" />
+    <img src="./profile/cards/projects-heading-dark.svg" alt="Featured projects" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/R3TR00/Diabetic-Retinopathy-Detection-Using-EfficientnetB1">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-0-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-0-light.svg" />
+      <img src="./profile/cards/project-0-dark.svg" alt="Diabetic-Retinopathy-Detection — Deep learning medical imaging classifier detecting diabetic retinopathy stages with EfficientNetB1." width="49%" />
+    </picture>
+  </a>
+  <a href="https://github.com/R3TR00/Cost-to-run-a-media-campaign-ML-prediction">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg" />
+      <img src="./profile/cards/project-1-dark.svg" alt="Media-Campaign-ML-Prediction — Machine learning model forecasting food-mart media campaign costs from store and income features." width="49%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/R3TR00/JARVIS-AI-assistant">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg" />
+      <img src="./profile/cards/project-2-dark.svg" alt="JARVIS-AI-assistant — Voice-driven AI desktop assistant designed for automated everyday workflows and quick commands." width="49%" />
+    </picture>
+  </a>
+  <a href="https://github.com/R3TR00/Java-EStore">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg" />
+      <img src="./profile/cards/project-3-dark.svg" alt="Java-EStore — Object-oriented e-commerce storefront backend with catalog management, cart, and order flow." width="49%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/R3TR00">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-0-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-0-light.svg" />
+      <img src="./profile/cards/link-0-dark.svg" alt="GitHub: @R3TR00" width="23%" />
+    </picture>
+  </a>
+  <a href="https://linkedin.com/in/hozifa-nasef">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg" />
+      <img src="./profile/cards/link-1-dark.svg" alt="LinkedIn: hozifa-nasef" width="23%" />
+    </picture>
+  </a>
+  <a href="https://x.com/hozifanasef">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg" />
+      <img src="./profile/cards/link-2-dark.svg" alt="X: @hozifanasef" width="23%" />
+    </picture>
+  </a>
+  <a href="mailto:hozifa512@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg" />
+      <img src="./profile/cards/link-3-dark.svg" alt="Email: hozifa512@gmail.com" width="23%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg" />
+    <img src="./profile/cards/footer-dark.svg" alt="git push origin main — Everything up-to-date" width="100%" />
+  </picture>
 </p>

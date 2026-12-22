@@ -291,78 +291,166 @@ function cardHeader(title, cmd, p, { width, sampleBadge = false } = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// Avatar -> 40x40 border-flood-filled 7-shade grid
+// Avatar -> 40x40 clean foreground-matted 7-shade grid
+// Computes the background mask at 160x160 (4x oversampled) and averages only
+// foreground subpixels per 4x4 cell so bright studio backdrops never bleed
+// white anti-aliasing dots onto dark hair, ears, or shoulders.
 // ---------------------------------------------------------------------------
 async function loadAvatarGrid(config) {
   const avatarPath = path.join(rootDir, config.avatar.file);
   const meta = await sharp(avatarPath).metadata();
   const crop = config.avatar.crop || { left: 0.1, top: 0.05, width: 0.8, height: 0.8 };
-  const maxChroma = config.avatar.backgroundMaxChroma ?? 24;
-  const minBgLum = config.avatar.backgroundMinLum ?? 68;
+  const maxChroma = config.avatar.backgroundMaxChroma ?? 36;
+  const minBgLum = config.avatar.backgroundMinLum ?? 155;
+  const haloMaxChroma = config.avatar.haloMaxChroma ?? 72;
+  const haloMinLum = config.avatar.haloMinLum ?? 175;
 
   const left = Math.max(0, Math.round(meta.width * crop.left));
   const top = Math.max(0, Math.round(meta.height * crop.top));
   const width = Math.min(meta.width - left, Math.round(meta.width * crop.width));
   const height = Math.min(meta.height - top, Math.round(meta.height * crop.height));
 
+  const S = 160; // 4x oversampling of 40x40
   const { data } = await sharp(avatarPath)
     .extract({ left, top, width, height })
-    .resize(40, 40, { fit: "cover" })
+    .resize(S, S, { fit: "cover" })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const lums = new Float32Array(1600);
+  const totalHi = S * S;
+  const lumsHi = new Float32Array(totalHi);
+  const chromaHi = new Float32Array(totalHi);
+
+  for (let i = 0; i < totalHi; i++) {
+    const r = data[i * 3];
+    const g = data[i * 3 + 1];
+    const b = data[i * 3 + 2];
+    lumsHi[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+    chromaHi[i] = Math.max(r, g, b) - Math.min(r, g, b);
+  }
+
   const isBgCandidate = (idx) => {
-    const r = data[idx * 3];
-    const g = data[idx * 3 + 1];
-    const b = data[idx * 3 + 2];
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    const chroma = Math.max(r, g, b) - Math.min(r, g, b);
-    return chroma < maxChroma && lum > minBgLum;
+    const lum = lumsHi[idx];
+    const chr = chromaHi[idx];
+    // Plain neutral/pastel backdrop OR bright sunlit backdrop halo
+    return (chr < maxChroma && lum > minBgLum) || (chr < haloMaxChroma && lum > haloMinLum);
   };
 
-  for (let i = 0; i < 1600; i++) {
-    lums[i] = 0.299 * data[i * 3] + 0.587 * data[i * 3 + 1] + 0.114 * data[i * 3 + 2];
+  // Flood-fill background from top, left, and right edges at 160x160
+  const bgHi = new Uint8Array(totalHi);
+  const queue = new Int32Array(totalHi);
+  let qHead = 0;
+  let qTail = 0;
+
+  const enqueue = (idx) => {
+    if (!bgHi[idx] && isBgCandidate(idx)) {
+      bgHi[idx] = 1;
+      queue[qTail++] = idx;
+    }
+  };
+
+  for (let x = 0; x < S; x++) enqueue(x);
+  for (let y = 0; y < S - 8; y++) {
+    enqueue(y * S);
+    enqueue(y * S + (S - 1));
   }
 
-  // Flood-fill plain neutral background from top, left, and right edges
-  const bg = new Uint8Array(1600);
-  const queue = [];
-  for (let x = 0; x < 40; x++) {
-    if (isBgCandidate(x)) {
-      bg[x] = 1;
-      queue.push(x);
-    }
-  }
-  for (let y = 0; y < 36; y++) {
-    const l = y * 40;
-    const r = y * 40 + 39;
-    if (!bg[l] && isBgCandidate(l)) {
-      bg[l] = 1;
-      queue.push(l);
-    }
-    if (!bg[r] && isBgCandidate(r)) {
-      bg[r] = 1;
-      queue.push(r);
-    }
+  while (qHead < qTail) {
+    const cur = queue[qHead++];
+    const cx = cur % S;
+    const cy = (cur - cx) / S;
+    if (cx + 1 < S) enqueue(cur + 1);
+    if (cx - 1 >= 0) enqueue(cur - 1);
+    if (cy + 1 < S) enqueue(cur + S);
+    if (cy - 1 >= 0) enqueue(cur - S);
   }
 
-  while (queue.length) {
-    const cur = queue.shift();
-    const cx = cur % 40;
-    const cy = Math.floor(cur / 40);
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = cx + dx;
-      const ny = cy + dy;
-      if (nx < 0 || nx >= 40 || ny < 0 || ny >= 40) continue;
-      const ni = ny * 40 + nx;
-      if (!bg[ni] && isBgCandidate(ni)) {
-        bg[ni] = 1;
-        queue.push(ni);
+  // Peel 1px outer anti-aliasing fringe at 160x160 where bright halo touches bg
+  const bgDilated = new Uint8Array(bgHi);
+  for (let y = 1; y < S - 1; y++) {
+    for (let x = 1; x < S - 1; x++) {
+      const i = y * S + x;
+      if (bgHi[i]) continue;
+      if (bgHi[i - 1] || bgHi[i + 1] || bgHi[i - S] || bgHi[i + S]) {
+        if (lumsHi[i] > 145 && chromaHi[i] < 85) {
+          bgDilated[i] = 1;
+        }
       }
     }
   }
+
+  // Downsample to 40x40 using ONLY foreground subpixels in each 4x4 block
+  const bg = new Uint8Array(1600);
+  const lums = new Float32Array(1600);
+  for (let by = 0; by < 40; by++) {
+    for (let bx = 0; bx < 40; bx++) {
+      let fgCount = 0;
+      let lumSum = 0;
+      for (let dy = 0; dy < 4; dy++) {
+        for (let dx = 0; dx < 4; dx++) {
+          const hiIdx = (by * 4 + dy) * S + (bx * 4 + dx);
+          if (!bgDilated[hiIdx]) {
+            fgCount++;
+            lumSum += lumsHi[hiIdx];
+          }
+        }
+      }
+      const idx = by * 40 + bx;
+      if (fgCount < 9) {
+        bg[idx] = 1;
+      } else {
+        lums[idx] = lumSum / fgCount;
+      }
+    }
+  }
+
+  // Remove isolated 1-pixel outlier dots sticking out into background (>=3 bg 4-neighbors)
+  for (let pass = 0; pass < 2; pass++) {
+    const drop = [];
+    for (let y = 0; y < 40; y++) {
+      for (let x = 0; x < 40; x++) {
+        const i = y * 40 + x;
+        if (bg[i]) continue;
+        let bgN = 0;
+        if (x === 0 || bg[i - 1]) bgN++;
+        if (x === 39 || bg[i + 1]) bgN++;
+        if (y === 0 || bg[i - 40]) bgN++;
+        if (y < 39 && bg[i + 40]) bgN++;
+        if (bgN >= 3) drop.push(i);
+      }
+    }
+    for (const i of drop) bg[i] = 1;
+  }
+
+  // De-halo outer rim pixels adjacent to dark hair/shoulders so stray bright
+  // fringe dots never pop out on dark borders, while preserving continuously lit skin
+  const lumsClean = new Float32Array(lums);
+  for (let y = 0; y < 40; y++) {
+    for (let x = 0; x < 40; x++) {
+      const i = y * 40 + x;
+      if (bg[i]) continue;
+      let touchesBg = false;
+      const fgNeighbors = [];
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || nx >= 40 || ny < 0 || ny >= 40) continue;
+        const ni = ny * 40 + nx;
+        if (bg[ni]) touchesBg = true;
+        else fgNeighbors.push(lums[ni]);
+      }
+      if (touchesBg && fgNeighbors.length > 0) {
+        fgNeighbors.sort((a, b) => a - b);
+        const minNeighbor = fgNeighbors[0];
+        // If this rim pixel sits next to dark hair/collar, clamp stray bright spikes
+        if (minNeighbor < 85 && lums[i] > minNeighbor + 28) {
+          lumsClean[i] = minNeighbor + 18;
+        }
+      }
+    }
+  }
+  lums.set(lumsClean);
 
   // Compute balanced thresholds across foreground pixels (blending quantile + linear range)
   const fg = [];
